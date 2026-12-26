@@ -4,6 +4,21 @@ Todas las versiones notables de `buzola_translations`.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/);
 versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.6.0] - 2026-12-26
+
+### Changed
+- **Loader con actualización selectiva** (`customizations/loader.py`): distribuye actualizaciones de los
+  Email Template estándar **preservando las modificaciones locales** del cliente (ver
+  [ADR-0003](adr/0003-actualizacion-selectiva-del-loader.md)). Clasificación por hash canónico en cinco
+  escenarios (instalar / omitir / actualizar / proteger / no tocar) y reporte (creadas · actualizadas · sin
+  cambios · protegidas).
+- **Mecanismo único con dry-run por defecto:** `loader.load` ahora **no escribe** salvo `apply=True`. La
+  instalación pasa a requerir `--kwargs "{'apply': True}"`.
+
+### Added
+- `customizations/standard_versions.json` — registro de hashes de versiones estándar publicadas (empieza en
+  `0.5.0`), contenido en la app; sin dependencias externas ni consultas a GitHub en ejecución.
+
 ## [0.5.0] - 2026-12-25
 
 Ampliación a app transversal de personalizaciones institucionales ("Buzola Customizations";

@@ -35,9 +35,20 @@ Rama: `feat/customizations-email-templates`. Actualizado 2026-12-25.
 | GAS - Comprobación de gastos rechazada | `email_templates/gas/gas_comprobacion_rechazada.json` | Expense Claim | Gastos - Rechazo (Value Change · Rejected) |
 | GAS - Reembolso de comprobación de gastos realizado | `email_templates/gas/gas_reembolso_realizado.json` | **Payment Entry** | Gastos - Reembolso pagado (Submit) |
 
-## Cargador
-`buzola_translations/customizations/loader.py` — explícito, idempotente **insert-if-absent**
-(`bench execute buzola_translations.customizations.loader.load`). No sobrescribe existentes.
+## Cargador (actualización selectiva — ADR-0003)
+`buzola_translations/customizations/loader.py` — explícito, por sitio, **con actualización selectiva** que
+**preserva las modificaciones locales**. Un único mecanismo, dos modalidades:
+- `loader.load` → **dry-run** (por defecto, sin escrituras): reporta qué haría.
+- `loader.load --kwargs "{'apply': True}"` → aplica (crea/actualiza).
+
+Clasificación por hash canónico del contenido: inexistente→instala · igual a estándar **actual**→omite ·
+igual a estándar **anterior**→actualiza · **modificación local**→conserva y reporta (protegida) · ajena al
+catálogo→no toca. Reporta: creadas · actualizadas · sin cambios · protegidas.
+
+Versiones estándar conocidas en `customizations/standard_versions.json` (contenido en la app; empieza en
+`0.5.0`). **Mantenimiento:** al cambiar el contenido de una plantilla en un nuevo release, **añadir** el
+hash de la versión anterior al registro (no borrar previos) **antes** de publicar el nuevo JSON. **No**
+convertir a fixtures.
 
 ## Comunicaciones que permanecen nativas (sin override)
 Cambio de contraseña (Security Alert), 2FA/códigos de verificación, acceso por enlace de correo,

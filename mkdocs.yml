@@ -16,6 +16,7 @@ nav:
       - ADR-0000 Estado inicial y mecanismo de sobrescritura: adr/0000-estado-inicial-app.md
       - ADR-0001 Incorporación de apps, extractor SPA y mantenimiento incremental: adr/0001-incorporacion-apps-extractor-spa-mantenimiento-incremental.md
       - ADR-0002 Ampliación a app transversal de personalizaciones: adr/0002-ampliacion-a-app-de-personalizaciones.md
+      - ADR-0003 Actualización selectiva del loader: adr/0003-actualizacion-selectiva-del-loader.md
 
 theme:
   name: material
