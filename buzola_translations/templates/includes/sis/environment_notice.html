@@ -1,0 +1,23 @@
+{#- SIS — Aviso de entorno de pruebas (componente institucional reutilizable).
+
+Centraliza la condición Jinja y el diseño del aviso que antes vivía embebido en las
+plantillas de bienvenida y recuperación de contraseña. Detección automática del entorno
+por la URL del sitio (frappe.utils.get_url): staging y desarrollo (.dev / localhost /
+127.0.0.1). En producción no aparece. Cero configuración por sitio.
+
+Reutilizable desde cualquier plantilla Jinja o Email Template:
+    {% include "templates/includes/sis/environment_notice.html" %}
+-#}
+{%- set _host = (frappe.utils.get_url() or "") | lower -%}
+{%- set _is_test = ("staging" in _host) or (".dev" in _host) or ("localhost" in _host) or ("127.0.0.1" in _host) -%}
+{%- if _is_test -%}
+<div style="margin:16px 0;padding:14px 16px;background:#fff3cd;border:2px solid #e0a800;font-family:Arial,sans-serif;font-size:13px;line-height:1.5;color:#664d03;">
+  <strong>IMPORTANTE — ENTORNO DE PRUEBAS</strong>
+  <p style="margin:6px 0 0;">
+    Este mensaje proviene de un entorno de <strong>pruebas / staging</strong> y
+    <strong>no corresponde al sistema de producción</strong>. La información aquí registrada
+    puede utilizarse para pruebas, capacitación y validación, y no debe considerarse
+    información operativa definitiva.
+  </p>
+</div>
+{%- endif -%}

@@ -1,5 +1,5 @@
 app_name = "buzola_translations"
-app_title = "Buzola Translations"
+app_title = "Buzola Customizations"
 app_publisher = "Consultoria en Negocios y Aplicaciones"
 app_description = "Traducciones locales en español (México) para las apps del ecosistema Frappe/ERPNext"
 app_email = "it@buzola.mx"
