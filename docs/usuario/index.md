@@ -21,17 +21,26 @@ encabezado/firma (SIS), plantillas de acceso (ACC) y de comprobación de gastos 
 las invitaciones de usuario y del pie de correo. Inventario completo:
 `buzola_translations/customizations/INVENTARIO.md`.
 
-### Instalación por sitio (explícita)
+### Instalación / actualización por sitio (explícita, con dry-run)
 
-La instalación de plantillas **no** es automática: se ejecuta una vez por sitio y **nunca sobrescribe**
-plantillas que el cliente ya haya creado o editado (insert-if-absent):
+La carga de plantillas **no** es automática y **preserva las modificaciones locales** del cliente. Un único
+mecanismo con dos modalidades (ver [ADR-0003](../adr/0003-actualizacion-selectiva-del-loader.md)):
 
 ```bash
+# 1) DRY-RUN (por defecto): NO escribe; reporta qué crearía/actualizaría/omitiría/protegería
 bench --site <site> execute buzola_translations.customizations.loader.load
+
+# 2) Aplicación explícita: crea e actualiza según la clasificación
+bench --site <site> execute buzola_translations.customizations.loader.load --kwargs "{'apply': True}"
 ```
 
-> ℹ️ **Escribe en la base de datos del sitio** (crea registros `Email Template` faltantes). Ejecutar solo
-> con autorización, en el sitio correcto.
+El loader clasifica cada plantilla del catálogo: **inexistente** → instala · **igual a la versión estándar
+actual** → omite · **igual a una versión estándar anterior** → actualiza · **con modificaciones locales** →
+**conserva y reporta** (protegida) · **ajena al catálogo** → no la toca. Reporta: creadas · actualizadas ·
+sin cambios · protegidas.
+
+> ℹ️ Solo la modalidad **`apply: True`** escribe en la base de datos. Ejecutar siempre primero el **dry-run**
+> y luego aplicar con autorización, en el sitio correcto.
 
 ### Después de instalar (vinculación manual)
 

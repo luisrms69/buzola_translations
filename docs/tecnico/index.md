@@ -11,9 +11,14 @@
 Decisión arquitectónica → [ADR-0002](../adr/0002-ampliacion-a-app-de-personalizaciones.md). Mecanismos:
 
 - **Email Templates (metadata):** registros `Email Template` **nativos** versionados como JSON en
-  `customizations/email_templates/**`. Se instalan con el **cargador explícito**
-  `customizations/loader.py` (`loader.load()`), idempotente **insert-if-absent**: crea solo los
-  faltantes, nunca sobrescribe lo que edite el cliente. No usa fixtures ni se ejecuta en `migrate`.
+  `customizations/email_templates/**`. Se instalan/actualizan con el **cargador explícito**
+  `customizations/loader.py` (`loader.load`), con **actualización selectiva** por hash canónico que
+  **preserva las modificaciones locales** (ver [ADR-0003](../adr/0003-actualizacion-selectiva-del-loader.md)).
+  No usa fixtures ni se ejecuta en `migrate`. Cinco escenarios por plantilla/sitio: inexistente→instala ·
+  igual a estándar actual→omite · igual a estándar anterior→actualiza · con modificación local→conserva y
+  reporta · ajena al catálogo→no toca. Versiones estándar anteriores en `customizations/standard_versions.json`
+  (contenido en la app; sin dependencias externas ni red en ejecución). Modalidades: **`apply=False`
+  (dry-run, por defecto, sin escrituras)** y **`apply=True` (aplicación)**.
 - **Overrides de plantilla nativa (Jinja):** resueltos por **convención de ruta** del jinja loader (las
   apps tienen precedencia sobre `frappe`), por lo que `buzola_translations`, al instalarse al final,
   sustituye sin tocar código nativo:

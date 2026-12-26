@@ -16,9 +16,9 @@ hrms, helpdesk, crm y futuras) **sin modificarlas ni forkearlas**. Dos dominios 
    (ver `docs/adr/0002`).
 
 **No** crea DocTypes, dashboards ni interfaz. **No** copia los `es.po` de terceros al repo. **No** usa
-fixtures ni escrituras automáticas en `migrate`/`after_install`: la instalación de plantillas es
-**explícita** por sitio (`customizations/loader.py`), insert-if-absent, y **no** sobrescribe lo que edite
-el cliente.
+fixtures ni escrituras automáticas en `migrate`/`after_install`: la instalación/actualización de plantillas
+es **explícita** por sitio (`customizations/loader.py`), con **actualización selectiva** (dry-run por
+defecto) que **preserva las modificaciones del cliente** (ver `docs/adr/0003`).
 
 ## Estado
 
@@ -49,9 +49,12 @@ el cliente.
   el extractor). Los temporales de una sola vez, en `one_offs/` (no versionado).
 - Los archivos grandes de revisión humana van en `review/` (CSV UTF-8, ≤6 archivos).
 - **Personalizaciones:** los `Email Template` son **nativos**; se versionan como JSON en
-  `customizations/email_templates/**` y se instalan solo con `loader.load()` (explícito, insert-if-absent).
-  **No** convertir a fixtures, **no** cargar en `migrate`/`after_install`, **no** sobrescribir registros del
-  cliente. Identidad institucional **siempre dinámica** (sin nombres, correos, logos ni sitios fijos en el repo).
+  `customizations/email_templates/**` y se instalan/actualizan solo con `loader.load` (explícito, por sitio,
+  **actualización selectiva** que preserva modificaciones locales — ver `docs/adr/0003`). Modalidades:
+  `apply=False` (dry-run, sin escrituras) y `apply=True`. **No** convertir a fixtures, **no** cargar en
+  `migrate`/`after_install`, **no** pisar modificaciones locales. Versiones estándar anteriores en
+  `customizations/standard_versions.json` (mantener al día por release: añadir el hash previo, no borrar).
+  Identidad institucional **siempre dinámica** (sin nombres, correos, logos ni sitios fijos en el repo).
 
 ## Antes de cada PR
 
