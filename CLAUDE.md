@@ -5,18 +5,30 @@ CLAUDE.md de `~/.claude` y del bench (`<bench-path>/.claude`). Este archivo solo
 
 ## Qué es esta app
 
-Catálogo de traducciones locales en español (México) que se **superpone** a otras apps
-(frappe, erpnext, hrms, helpdesk, crm y futuras) mediante un `.po` propio en
-`buzola_translations/locale/`. **No** crea DocTypes, dashboards ni interfaz. **No** forkea
-apps. **No** copia los catálogos `es.po` de terceros al repo.
+App transversal (**nombre visible "Buzola Customizations"**, nombre técnico `buzola_translations` — se
+conserva) que superpone una **capa institucional Buzola** sobre las apps del ecosistema (frappe, erpnext,
+hrms, helpdesk, crm y futuras) **sin modificarlas ni forkearlas**. Dos dominios independientes:
+
+1. **Traducciones** — catálogo local español (México) vía un `.po` propio en `buzola_translations/locale/`
+   (ver `docs/adr/0000`).
+2. **Personalizaciones institucionales** — `Email Template` **nativos** (carpeta `customizations/`) y
+   overrides de comunicaciones nativas (carpeta `templates/`), con identidad corporativa **dinámica**
+   (ver `docs/adr/0002`).
+
+**No** crea DocTypes, dashboards ni interfaz. **No** copia los `es.po` de terceros al repo. **No** usa
+fixtures ni escrituras automáticas en `migrate`/`after_install`: la instalación de plantillas es
+**explícita** por sitio (`customizations/loader.py`), insert-if-absent, y **no** sobrescribe lo que edite
+el cliente.
 
 ## Estado
 
-- **Versión:** 0.0.1 (scaffold inicial).
+- **Versión:** 0.5.0.
 - **Rama protegida:** `version-16` (estándar Frappe; PR siempre a `version-16`).
 - **Fuente rectora:** `frappe-infrastructure/projects/buzola_translations/plan-rector.md`.
 - **Plan de trabajo activo:** `working_docs/active/`.
-- **Decisión técnica:** `docs/adr/0000-estado-inicial-app.md`.
+- **Decisiones técnicas:** `docs/adr/0000` (traducciones) · `docs/adr/0002` (personalizaciones).
+- **Inventario y estándar de personalizaciones:** `buzola_translations/customizations/INVENTARIO.md` ·
+  `buzola_translations/customizations/ESTANDAR_REDACCION.md`.
 
 ## Apps objetivo (bench v16) y catálogos
 
@@ -36,6 +48,10 @@ apps. **No** copia los catálogos `es.po` de terceros al repo.
 - Scripts auxiliares de auditoría van en `scripts/` (consumen salidas de bench, no reimplementan
   el extractor). Los temporales de una sola vez, en `one_offs/` (no versionado).
 - Los archivos grandes de revisión humana van en `review/` (CSV UTF-8, ≤6 archivos).
+- **Personalizaciones:** los `Email Template` son **nativos**; se versionan como JSON en
+  `customizations/email_templates/**` y se instalan solo con `loader.load()` (explícito, insert-if-absent).
+  **No** convertir a fixtures, **no** cargar en `migrate`/`after_install`, **no** sobrescribir registros del
+  cliente. Identidad institucional **siempre dinámica** (sin nombres, correos, logos ni sitios fijos en el repo).
 
 ## Antes de cada PR
 

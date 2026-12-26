@@ -4,6 +4,33 @@ Todas las versiones notables de `buzola_translations`.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/);
 versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.5.0] - 2026-12-25
+
+Ampliación a app transversal de personalizaciones institucionales ("Buzola Customizations";
+nombre técnico `buzola_translations` sin cambios). Ver [ADR-0002](adr/0002-ampliacion-a-app-de-personalizaciones.md).
+
+### Added
+- **Plantillas de correo institucionales** (`Email Template` nativos, carpeta `customizations/`): 2
+  componentes SIS (encabezado, firma), 2 ACC (bienvenida, recuperación de contraseña) y 4 GAS
+  (solicitud/aprobada/rechazada sobre `Expense Claim`; reembolso sobre `Payment Entry`). Identidad
+  corporativa **dinámica** (sin datos de cliente en el repo).
+- **Cargador explícito** `customizations/loader.py` (`loader.load()`), idempotente insert-if-absent: crea
+  solo las plantillas faltantes, nunca sobrescribe las ediciones del cliente.
+- **Overrides de plantilla nativa** (Jinja, por convención de ruta): 3 invitaciones de usuario, pie de
+  correo (`email_footer.html`, conserva el nativo) y aviso de entorno de pruebas SIS autodetectado por URL.
+- Documentación: `customizations/INVENTARIO.md`, `customizations/ESTANDAR_REDACCION.md` y ADR-0002.
+
+### Changed
+- `app_title` → "Buzola Customizations" (nombre técnico `buzola_translations` se conserva).
+- Documentación (portada, usuario, técnica, `CLAUDE.md`) actualizada al propósito ampliado.
+
+### Actualización / operación
+- **No requiere `bench migrate`** (sin cambios de esquema; sin fixtures). El catálogo de traducciones no
+  se ve afectado.
+- La instalación de plantillas es **explícita por sitio** (`bench --site <site> execute
+  buzola_translations.customizations.loader.load`) y su vinculación (ACC en System Settings, GAS en
+  `Notification.email_template`) es **manual**.
+
 ## [0.4.0] - 2026-08-24
 
 Resincronización holística del catálogo a las versiones actuales del bench.
