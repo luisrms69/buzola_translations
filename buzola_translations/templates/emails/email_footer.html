@@ -1,0 +1,15 @@
+{#- Override institucional del footer de correo — Buzola Customizations.
+
+Frappe resuelve "templates/emails/email_footer.html" por el jinja loader dando precedencia
+a las apps sobre frappe; como buzola_translations se instala al final, ESTE archivo sustituye
+al footer nativo en TODOS los correos (usen o no Email Template), vía get_footer() →
+get_email_from_template("email_footer").
+
+Extiende el footer sin modificar código nativo:
+  1) Incluye el footer NATIVO por prefijo de app ("frappe/...") — resolución inequívoca que
+     evita la recursión sobre este mismo archivo. El pie original se conserva íntegro.
+  2) Añade el aviso de entorno de pruebas (componente SIS reutilizable), que se autodetecta
+     por URL y no aparece en producción.
+-#}
+{% include "frappe/templates/emails/email_footer.html" %}
+{% include "templates/includes/sis/environment_notice.html" %}

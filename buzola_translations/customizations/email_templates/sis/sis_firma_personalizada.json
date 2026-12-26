@@ -1,0 +1,9 @@
+{
+  "doctype": "Email Template",
+  "name": "SIS - Firma personalizada",
+  "subject": "Componente institucional - Firma",
+  "reference_doctype": "Email Template",
+  "use_html": 1,
+  "response_html": "{% if personal %}\n{% set uid = remitente|default(frappe.session.user, true) %}\n{% set u = frappe.db.get_value('User',uid,['full_name','email'],as_dict=True) if uid and uid != 'Guest' else none %}\n{% set emp = frappe.db.get_value('Employee',{'user_id':uid,'company':empresa,'status':'Active'},['designation','department'],as_dict=True) if u and empresa else none %}\n{% endif %}\n<p>Saludos cordiales,<br>{% if personal and u %}{% if u.full_name %}<strong>{{ u.full_name|e }}</strong><br>{% endif %}{% if emp %}{% if emp.designation %}{{ emp.designation|e }}<br>{% endif %}{% if emp.department %}{{ emp.department|e }}<br>{% endif %}{% endif %}{% if u.email %}<a href=\"mailto:{{ u.email|e }}\">{{ u.email|e }}</a><br>{% endif %}{% endif %}{% if area %}{{ area|e }}<br>{% endif %}{{ empresa|e }}</p>",
+  "response": "{% if personal %}\n{% set uid = remitente|default(frappe.session.user, true) %}\n{% set u = frappe.db.get_value('User',uid,['full_name','email'],as_dict=True) if uid and uid != 'Guest' else none %}\n{% set emp = frappe.db.get_value('Employee',{'user_id':uid,'company':empresa,'status':'Active'},['designation','department'],as_dict=True) if u and empresa else none %}\n{% endif %}\n<p>Saludos cordiales,<br>{% if personal and u %}{% if u.full_name %}<strong>{{ u.full_name|e }}</strong><br>{% endif %}{% if emp %}{% if emp.designation %}{{ emp.designation|e }}<br>{% endif %}{% if emp.department %}{{ emp.department|e }}<br>{% endif %}{% endif %}{% if u.email %}<a href=\"mailto:{{ u.email|e }}\" rel=\"noopener noreferrer\">{{ u.email|e }}</a><br>{% endif %}{% endif %}{% if area %}{{ area|e }}<br>{% endif %}{{ empresa|e }}</p>"
+}
