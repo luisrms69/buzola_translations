@@ -1,0 +1,18 @@
+{#- SIS — Identificación dinámica del sistema de origen (componente institucional reutilizable).
+
+Indica, en el pie de TODOS los correos, desde qué sistema/ERP y qué sitio se originó el mensaje.
+Identidad 100 % dinámica, resuelta en runtime: nombre del ERP desde `Website Settings.app_name`
+(respaldo `System Settings.app_name` y, por último, un genérico), y URL del sitio con
+`frappe.utils.get_url`. Sin nombres, correos ni dominios fijos en el repo.
+
+Reutilizable desde cualquier plantilla Jinja o Email Template:
+    {% include "templates/includes/sis/origin_system.html" %}
+-#}
+{%- set _sys = frappe.db.get_single_value('Website Settings', 'app_name')
+      or frappe.db.get_single_value('System Settings', 'app_name')
+      or _('el sistema') -%}
+{%- set _url = frappe.utils.get_url() or '' -%}
+<div style="margin:12px 0 0;padding-top:10px;border-top:1px solid #e5e7eb;font-family:Arial,sans-serif;font-size:11px;line-height:1.5;color:#8a8f98;">
+  {{ _('Este mensaje fue enviado automáticamente por {0}.').format(_sys | e) }}
+  {%- if _url %}<br><a href="{{ _url | e }}" style="color:#8a8f98;">{{ _url | e }}</a>{%- endif %}
+</div>

@@ -1,0 +1,11 @@
+{#- SIS — Firma institucional (glue reutilizable).
+
+Centraliza la invocación que antes se repetía, idéntica, al final de cada Email Template y
+override de correo (ver docs/adr/0004). Resuelve el componente SIS **por nombre** desde el
+DocType nativo `Email Template` (sigue siendo editable por sitio) y lo renderiza.
+
+Contexto esperado (vía `{% set %}` antes del include): `empresa`, `area`; opcional `personal`
+(por defecto `false`). Todos se degradan sin romper el render si faltan.
+-#}
+{%- set _f = frappe.db.get_value('Email Template', 'SIS - Firma personalizada', 'response_html') -%}
+{%- if _f -%}{{ frappe.render_template(_f, {'empresa': (empresa if empresa is defined else ''), 'personal': (personal if personal is defined else false), 'area': (area if area is defined else '')}) }}{%- endif -%}

@@ -1,0 +1,11 @@
+{#- SIS — Encabezado institucional (glue reutilizable).
+
+Centraliza la invocación que antes se repetía, idéntica, al inicio de cada Email Template y
+override de correo (ver docs/adr/0004). Resuelve el componente SIS **por nombre** desde el
+DocType nativo `Email Template` (sigue siendo editable por sitio) y lo renderiza.
+
+Contexto esperado (vía `{% set %}` antes del include): `empresa`, `titulo`. Ambos opcionales:
+si faltan se degradan a cadena vacía sin romper el render.
+-#}
+{%- set _e = frappe.db.get_value('Email Template', 'SIS - Encabezado institucional', 'response_html') -%}
+{%- if _e -%}{{ frappe.render_template(_e, {'empresa': (empresa if empresa is defined else ''), 'titulo': (titulo if titulo is defined else '')}) }}{%- endif -%}

@@ -1,9 +1,10 @@
 {#- Override institucional (Buzola Customizations): SIS encabezado + cuerpo NATIVO (incluido
     por prefijo de app, sin recursión; preserva variables, enlaces, condiciones y traducciones) + SIS firma.
-    El pie de confidencialidad y el aviso de entorno de pruebas los añade el override de email_footer.html. -#}
+    Encabezado y firma se resuelven con los parciales reutilizables (ver docs/adr/0004). El pie de
+    confidencialidad, la identificación del sistema de origen y el aviso de entorno los añade email_footer.html. -#}
 {% set empresa = frappe.db.get_single_value('Global Defaults','default_company') %}
-{% set _e = frappe.db.get_value('Email Template','SIS - Encabezado institucional','response_html') %}
-{% if _e %}{{ frappe.render_template(_e, {'empresa': empresa, 'titulo': 'Invitación de acceso'}) }}{% endif %}
+{% set titulo = 'Invitación de acceso' %}
+{% include "templates/includes/sis/header.html" %}
 {% include "frappe/templates/emails/user_invitation_expired.html" %}
-{% set _f = frappe.db.get_value('Email Template','SIS - Firma personalizada','response_html') %}
-{% if _f %}{{ frappe.render_template(_f, {'empresa': empresa, 'personal': false, 'area': 'Administración del ERP'}) }}{% endif %}
+{% set area = 'Administración del ERP' %}
+{% include "templates/includes/sis/signature.html" %}

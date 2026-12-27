@@ -1,29 +1,37 @@
 {
-  "_comment": "Registro de hashes canónicos de las versiones ESTÁNDAR publicadas de cada Email Template institucional. Fuente de verdad para la actualización selectiva del loader (ver loader.py y docs/adr/0003). Mantenimiento: al cambiar el contenido de una plantilla en un nuevo release, AÑADIR aquí el hash de la versión ANTERIOR (no borrar los previos) antes de publicar el nuevo JSON. El hash de la versión actual lo computa el loader desde el propio JSON en runtime; este registro conserva TODAS las versiones estándar conocidas (incluida la actual) para detectar 'idéntica a una versión estándar anterior'. No editar a mano los hashes: se generan con la función canónica del loader.",
+  "_comment": "Registro de hashes canónicos de las versiones ESTÁNDAR publicadas de cada Email Template institucional. Fuente de verdad para la actualización selectiva del loader (ver loader.py y docs/adr/0003). Mantenimiento: al cambiar el contenido de una plantilla en un nuevo release, AÑADIR aquí el hash de la versión ANTERIOR (no borrar los previos) antes de publicar el nuevo JSON. El hash de la versión actual lo computa el loader desde el propio JSON en runtime; este registro conserva TODAS las versiones estándar conocidas (incluida la actual) para detectar 'idéntica a una versión estándar anterior'. No editar a mano los hashes: se generan con la función canónica del loader (ver one_offs/compute_hashes_060.py o scripts/). 0.7.0: deduplicación response/response_html (response='' con use_html=1) + centralización de encabezado/firma en parciales (ver docs/adr/0004). Nota: v0.6.0 (ya liberada) no cambió el contenido de las plantillas respecto a 0.5.0; por eso no tiene entradas propias (su hash coincide con el de 0.5.0).",
   "templates": {
     "ACC - Bienvenida de usuario": [
-      { "version": "0.5.0", "sha256": "21b8ee270123ec9f30cccf27ef86e39fa9845b0929b7ad39f82877303f56ebb5" }
+      { "version": "0.5.0", "sha256": "21b8ee270123ec9f30cccf27ef86e39fa9845b0929b7ad39f82877303f56ebb5" },
+      { "version": "0.7.0", "sha256": "049694d9408b6f2794fd3902ae4bb0585b7f69790eb729266c6b451b5807bc4d" }
     ],
     "ACC - Recuperación de contraseña": [
-      { "version": "0.5.0", "sha256": "f9b2d620d5c49523f533c4e99fa43f2b33eeacfbfc1261192598ccf165158442" }
+      { "version": "0.5.0", "sha256": "f9b2d620d5c49523f533c4e99fa43f2b33eeacfbfc1261192598ccf165158442" },
+      { "version": "0.7.0", "sha256": "3a858991f82607168b31a9ccbc6e724f4eb2bbd11ebbb0a9e0793b8997f5e475" }
     ],
     "GAS - Comprobación de gastos aprobada": [
-      { "version": "0.5.0", "sha256": "98406f1754af70acba0ca8fa1afab7ac43882b0d5218c3abba398256101930d6" }
+      { "version": "0.5.0", "sha256": "98406f1754af70acba0ca8fa1afab7ac43882b0d5218c3abba398256101930d6" },
+      { "version": "0.7.0", "sha256": "d6f4dd409d3db09657c5ea8a6af929f975dfefceee0579477e61fbe9e76b571b" }
     ],
     "GAS - Comprobación de gastos rechazada": [
-      { "version": "0.5.0", "sha256": "2e0a657b953a830a6c692c35efad6a215e194d23a0d9a1b780ea32cc8206a93e" }
+      { "version": "0.5.0", "sha256": "2e0a657b953a830a6c692c35efad6a215e194d23a0d9a1b780ea32cc8206a93e" },
+      { "version": "0.7.0", "sha256": "a209e8b04340b7adfced1c137cc141b80561e1ae5ec73374045aa25cdd5fa843" }
     ],
     "GAS - Reembolso de comprobación de gastos realizado": [
-      { "version": "0.5.0", "sha256": "e2fe98d94989a1b6cd7a54b439093b2e0b8253e61f0471cc57a24f1081e8ff7a" }
+      { "version": "0.5.0", "sha256": "e2fe98d94989a1b6cd7a54b439093b2e0b8253e61f0471cc57a24f1081e8ff7a" },
+      { "version": "0.7.0", "sha256": "15fc4e3c90b551636db4b662b5701884f9a25a3a1e7ba72645309b4129b7d10f" }
     ],
     "GAS - Solicitud de aprobación de comprobación de gastos": [
-      { "version": "0.5.0", "sha256": "3993bd891ed3825ca78fc9e75923a611e405971a3dbefec8fb2f8c515950ee85" }
+      { "version": "0.5.0", "sha256": "3993bd891ed3825ca78fc9e75923a611e405971a3dbefec8fb2f8c515950ee85" },
+      { "version": "0.7.0", "sha256": "f78cc7cee697174106f4e3dea336fe81ff12b9023b85f7cf6f4c4c65d61ddd4a" }
     ],
     "SIS - Encabezado institucional": [
-      { "version": "0.5.0", "sha256": "3d8ea2e0544b7106952123c5e8f7dafeb1c7846371738b00f119bf4a4a28e697" }
+      { "version": "0.5.0", "sha256": "3d8ea2e0544b7106952123c5e8f7dafeb1c7846371738b00f119bf4a4a28e697" },
+      { "version": "0.7.0", "sha256": "357fdf545da0d603018d86dfce83237d434ffde5499342e1acb83266ef544b0a" }
     ],
     "SIS - Firma personalizada": [
-      { "version": "0.5.0", "sha256": "d9c8ce02cc4a565ed18a992c463f40dbe498543abb79cec15b01fcf52a94512c" }
+      { "version": "0.5.0", "sha256": "d9c8ce02cc4a565ed18a992c463f40dbe498543abb79cec15b01fcf52a94512c" },
+      { "version": "0.7.0", "sha256": "04c7cb9578c230d66ab52d1cfb165c3c92fb9003e70ebc63294d6dcf6aac9e08" }
     ]
   }
 }
