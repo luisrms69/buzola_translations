@@ -1,0 +1,30 @@
+{#- Override institucional (Buzola Customizations): homologa las notificaciones de escritorio que Frappe
+    envía por correo vía Notification Log → frappe.sendmail(template="new_notification"). Cubre, con un único
+    punto, ASIGNACIONES, DOCUMENTOS COMPARTIDOS y MENCIONES (y cualquier otra entrada de Notification Log).
+
+    A diferencia de las invitaciones, aquí NO se incluye el cuerpo nativo tal cual: se reconstruye con los
+    mismos argumentos que pasa send_notification_email (body_content, description, doc_link, document_type,
+    document_name) para cumplir los requisitos de diseño autorizados:
+      - Resaltar el contenido descriptivo principal (body_content).
+      - Conservar la descripción (email_content) cuando exista.
+      - Reducir la relevancia de las referencias internas (document_type/name en tono atenuado).
+      - Botón «Consultar documento» SOLO cuando el enlace nativo (doc_link) exista.
+      - Multilingüe (_()) y tolerante a notificaciones SIN documento asociado.
+
+    Encabezado y firma institucionales por parciales reutilizables; el pie de confidencialidad, la
+    identificación del sistema de origen y el aviso de entorno los añade email_footer.html. Ver docs/adr/0004. -#}
+{% set empresa = frappe.db.get_single_value('Global Defaults', 'default_company') %}
+{% set titulo = _('Notificación del sistema') %}
+{% include "templates/includes/sis/header.html" %}
+<p style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#1f2937;font-weight:bold;margin:0 0 12px">{{ body_content }}</p>
+{% if description %}
+<blockquote style="margin:0 0 16px;padding:10px 14px;background:#f5f7fa;border-left:3px solid #1f4e79;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#333333">{{ description | markdown }}</blockquote>
+{% endif %}
+{% if doc_link %}
+<p style="margin:16px 0"><a href="{{ doc_link }}" style="display:inline-block;background:#1f4e79;color:#ffffff !important;padding:11px 16px;text-decoration:none;border-radius:4px;font-family:Arial,sans-serif;font-size:14px">{{ _("Consultar documento") }}</a></p>
+{% endif %}
+{% if document_type and document_name %}
+<p style="font-family:Arial,sans-serif;font-size:11px;line-height:1.4;color:#9ca3af;margin:8px 0 0">{{ _(document_type) }}: {{ document_name }}</p>
+{% endif %}
+{% set area = _('Notificaciones del ERP') %}
+{% include "templates/includes/sis/signature.html" %}

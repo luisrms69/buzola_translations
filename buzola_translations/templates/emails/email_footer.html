@@ -8,8 +8,11 @@ get_email_from_template("email_footer").
 Extiende el footer sin modificar código nativo:
   1) Incluye el footer NATIVO por prefijo de app ("frappe/...") — resolución inequívoca que
      evita la recursión sobre este mismo archivo. El pie original se conserva íntegro.
-  2) Añade el aviso de entorno de pruebas (componente SIS reutilizable), que se autodetecta
-     por URL y no aparece en producción.
+  2) Añade la identificación DINÁMICA del sistema de origen (nombre del ERP + URL del sitio),
+     resuelta en runtime sin datos fijos en el repo (ver docs/adr/0004).
+  3) Conserva ÍNTEGRO el aviso de entorno de pruebas (componente SIS reutilizable), que se
+     autodetecta por URL y no aparece en producción.
 -#}
 {% include "frappe/templates/emails/email_footer.html" %}
+{% include "templates/includes/sis/origin_system.html" %}
 {% include "templates/includes/sis/environment_notice.html" %}

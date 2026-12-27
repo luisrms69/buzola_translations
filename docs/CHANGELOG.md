@@ -4,6 +4,33 @@ Todas las versiones notables de `buzola_translations`.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/);
 versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.7.0] - 2026-12-26
+
+Simplificación de plantillas y homologación de notificaciones institucionales, conservando la
+arquitectura Email Template + loader (ver [ADR-0004](adr/0004-simplificacion-y-homologacion-plantillas.md)).
+
+### Changed
+- **Deduplicación `response`/`response_html`:** las 8 plantillas del catálogo usan `use_html=1` (Frappe usa
+  `response_html` e ignora `response`), por lo que `response=""` y la **fuente única** es `response_html`.
+- **Centralización de encabezado y firma:** el *glue* repetido se extrae a parciales reutilizables
+  `templates/includes/sis/header.html` y `signature.html`, incluidos por las comunicaciones y los overrides.
+  Los componentes SIS siguen siendo Email Templates editables por sitio (se resuelven por nombre).
+- **Footer:** añade la identificación **dinámica** del sistema de origen (ERP + URL); el aviso de entorno de
+  pruebas se conserva íntegro.
+
+### Added
+- **Override `templates/emails/new_notification.html`:** homologa las notificaciones de escritorio
+  (asignaciones, documentos compartidos, menciones) — resalta el contenido, conserva la descripción, atenúa
+  las referencias internas, botón «Consultar documento» solo con enlace nativo, multilingüe y tolerante a
+  notificaciones sin documento.
+- **Parcial `templates/includes/sis/origin_system.html`** — identificación de origen dinámica.
+- Entradas **0.7.0** en `customizations/standard_versions.json` (hashes de las versiones estándar nuevas;
+  se conservan las 0.5.0). Clasificación y propiedad de plantillas documentada en `customizations/INVENTARIO.md`.
+
+### Pendiente (otra app)
+- Homologación de «Propuesta Ganada PMO» desde `erpnext_proposals` (cliente del ecosistema), reutilizando los
+  componentes institucionales de Buzola; la plantilla permanece bajo su catálogo privado.
+
 ## [0.6.0] - 2026-12-26
 
 ### Changed
